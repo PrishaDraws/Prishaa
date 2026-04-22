@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prisha Shivalkar — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --charcoal: #141414;
+    --grey-dark: #1e1e1e;
+    --grey-mid: #2e2e2e;
+    --grey-light: #888;
+    --silver: #c0c0c0;
+    --silver-bright: #e8e8e8;
+    --chrome: #d4d4d4;
+    --pink: #f4a7c3;
+    --pink-hot: #ff69b4;
+    --pink-pale: #ffe4ef;
+    --beige: #f5e6d3;
+    --gold: #c9a84c;
+    --white: #f9f9f9;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* CUSTOM CURSOR */
+  #cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--pink-hot);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  #cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--silver);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.2s, height 0.2s, border-color 0.2s;
+  }
+  body:has(a:hover) #cursor, body:has(button:hover) #cursor { width: 20px; height: 20px; background: var(--pink); }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--black);
+    padding: 2rem;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(10rem, 20vw, 20rem);
+    color: rgba(255,255,255,0.02);
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+
+  /* Collage elements */
+  .collage-el {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .stars-scatter {
+    top: 8%; right: 12%;
+    font-size: 1.2rem;
+    color: var(--silver);
+    opacity: 0.6;
+    letter-spacing: 6px;
+    animation: twinkle 3s infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: 0.3; } to { opacity: 0.8; } }
+
+  .leopard-print {
+    bottom: 10%; left: 5%;
+    width: 160px; height: 80px;
+    opacity: 0.08;
+    background: radial-gradient(ellipse 8px 6px at 20% 30%, #444 60%, transparent 70%),
+                radial-gradient(ellipse 5px 8px at 70% 20%, #444 60%, transparent 70%),
+                radial-gradient(ellipse 10px 5px at 50% 70%, #444 60%, transparent 70%),
+                radial-gradient(ellipse 7px 9px at 85% 65%, #444 60%, transparent 70%),
+                radial-gradient(ellipse 6px 7px at 10% 80%, #444 60%, transparent 70%);
+  }
+
+  .advisory-badge {
+    position: absolute;
+    top: 14%; left: 8%;
+    border: 2px solid var(--white);
+    padding: 4px 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    opacity: 0.7;
+    transform: rotate(-3deg);
+    animation: subtleFloat 6s ease-in-out infinite;
+  }
+  @keyframes subtleFloat {
+    0%,100% { transform: rotate(-3deg) translateY(0); }
+    50% { transform: rotate(-3deg) translateY(-6px); }
+  }
+
+  .ticket-stub {
+    position: absolute;
+    right: 8%; bottom: 18%;
+    border: 1px dashed var(--grey-light);
+    padding: 8px 14px;
+    font-size: 0.6rem;
+    color: var(--grey-light);
+    opacity: 0.5;
+    transform: rotate(4deg);
+    font-family: 'Space Mono', monospace;
+    line-height: 1.6;
+  }
+  .ticket-stub::before {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--grey-light);
+    margin: 4px -14px;
+    opacity: 0.5;
+  }
+
+  .camera-icon {
+    position: absolute;
+    top: 60%; right: 6%;
+    font-size: 2.5rem;
+    opacity: 0.15;
+    filter: grayscale(1);
+    animation: subtleFloat 8s ease-in-out infinite;
+    animation-delay: 1s;
+  }
+
+  .lips-text {
+    position: absolute;
+    bottom: 22%; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--pink);
+    opacity: 0.5;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .money-tag {
+    position: absolute;
+    top: 38%; right: 14%;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--gold);
+    opacity: 0.45;
+    letter-spacing: 2px;
+    transform: rotate(90deg);
+  }
+
+  /* HERO CONTENT */
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--pink);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 1px;
+    background: var(--pink);
+  }
+
+  .hero-name {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 0.2em;
+  }
+
+  .hero-name span {
+    display: block;
+    -webkit-text-stroke: 1px var(--silver);
+    color: transparent;
+    font-style: italic;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 2.2rem);
+    letter-spacing: 0.15em;
+    color: var(--silver);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-desc {
+    font-size: 0.75rem;
+    line-height: 1.9;
+    color: var(--grey-light);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--pink-hot);
+    color: var(--black);
+    border: none;
+    padding: 0.75rem 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .btn-primary:hover {
+    background: var(--pink);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255, 105, 180, 0.35);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--silver);
+    color: var(--silver);
+    padding: 0.75rem 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover {
+    border-color: var(--pink);
+    color: var(--pink);
+    transform: translateY(-2px);
+  }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--pink-hot);
+    padding: 10px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--black);
+    padding: 0 2rem;
+  }
+  .marquee-track .dot { color: var(--black); opacity: 0.4; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2.5rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(192,192,192,0.08);
+  }
+  .nav-logo {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--pink);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--grey-light);
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: none;
+  }
+  .nav-links a:hover { color: var(--pink); }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--pink); }
+
+  .section-heading {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── ABOUT ── */
+  #about { padding-top: 8rem; }
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  @media(max-width:680px){ .about-layout { grid-template-columns: 1fr; gap: 2rem; } }
+
+  .about-text p {
+    font-size: 0.78rem;
+    line-height: 2;
+    color: var(--grey-light);
+    margin-bottom: 1.2rem;
+  }
+  .about-text p strong { color: var(--white); font-weight: 700; }
+
+  .about-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .stat-pill {
+    border: 1px solid rgba(192,192,192,0.15);
+    padding: 1.1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-pill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,105,180,0.05), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .stat-pill:hover::before { transform: translateX(0); }
+  .stat-pill:hover { border-color: rgba(255,105,180,0.3); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--pink);
+    line-height: 1;
+  }
+  .stat-desc {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey-light);
+    text-align: right;
+    max-width: 130px;
+    line-height: 1.5;
+  }
+
+  /* ── SKILLS ── */
+  #skills { border-top: 1px solid rgba(255,255,255,0.04); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .skill-item {
+    background: var(--black);
+    padding: 1.8rem;
+    transition: background 0.25s;
+    cursor: default;
+    position: relative;
+  }
+  .skill-item:hover { background: var(--charcoal); }
+  .skill-item:hover .skill-bar-fill { width: var(--w) !important; }
+
+  .skill-icon-lg {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+    filter: grayscale(0.3);
+  }
+  .skill-name-lg {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .skill-note {
+    font-size: 0.65rem;
+    line-height: 1.7;
+    color: var(--grey-light);
+    margin-bottom: 1rem;
+  }
+  .skill-bar-bg {
+    height: 2px;
+    background: rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-hot), var(--pink-pale));
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .skill-pct {
+    position: absolute;
+    right: 0; top: -18px;
+    font-size: 0.6rem;
+    color: var(--pink);
+    font-family: 'Space Mono', monospace;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .skill-item:hover .skill-pct { opacity: 1; }
+
+  /* ── PORTFOLIO ── */
+  #portfolio { border-top: 1px solid rgba(255,255,255,0.04); }
+
+  .port-filter {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .filter-btn {
+    border: 1px solid rgba(192,192,192,0.2);
+    background: transparent;
+    color: var(--grey-light);
+    padding: 6px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--pink-hot);
+    color: var(--pink-hot);
+    background: rgba(255,105,180,0.06);
+  }
+
+  .port-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .port-card {
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .port-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+
+  .port-thumb {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .port-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .port-card:hover .port-thumb::after { opacity: 0.2; }
+
+  .port-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    gap: 0.5rem;
+  }
+  .port-card:hover .port-overlay { opacity: 1; }
+  .port-overlay-label {
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--pink);
+  }
+  .port-overlay-sub {
+    font-size: 0.6rem;
+    color: var(--grey-light);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .port-info {
+    padding: 1.1rem 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .port-info-name {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 0.9rem;
+    color: var(--white);
+  }
+  .port-tag {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+    border: 1px solid rgba(255,105,180,0.3);
+    padding: 3px 8px;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { border-top: 1px solid rgba(255,255,255,0.04); }
+
+  .ach-list { display: flex; flex-direction: column; gap: 0; }
+
+  .ach-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    cursor: default;
+    transition: padding-left 0.25s;
+    position: relative;
+  }
+  .ach-item:hover { padding-left: 1rem; }
+  .ach-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0;
+    background: linear-gradient(180deg, var(--pink-hot), transparent);
+    opacity: 0.15;
+    transition: width 0.3s;
+  }
+  .ach-item:hover::before { width: 3px; }
+
+  .ach-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    text-align: right;
+  }
+  .ach-badge {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 0.4rem;
+  }
+  .ach-title {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .ach-desc {
+    font-size: 0.72rem;
+    line-height: 1.8;
+    color: var(--grey-light);
+  }
+
+  /* ── COMMISSIONS ── */
+  #commissions {
+    border-top: 1px solid rgba(255,255,255,0.04);
+    background: var(--charcoal);
+    max-width: 100%;
+    padding: 6rem 0;
+  }
+  #commissions > .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  .commission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    margin-top: 2rem;
+  }
+
+  .commission-card {
+    background: var(--charcoal);
+    padding: 2rem;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .commission-card:hover { background: var(--grey-dark); }
+  .commission-card h3 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+  }
+  .commission-card p { font-size: 0.7rem; line-height: 1.8; color: var(--grey-light); }
+  .commission-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-top: 1rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact { border-top: 1px solid rgba(255,255,255,0.04); }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  @media(max-width:680px){ .contact-layout { grid-template-columns: 1fr; } }
+
+  .contact-blurb {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.72rem;
+    color: var(--grey-light);
+  }
+  .contact-detail span:first-child {
+    font-size: 1.2rem;
+    width: 30px;
+    text-align: center;
+  }
+
+  .avail-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey-light);
+  }
+  .avail-dot {
+    width: 8px; height: 8px;
+    background: #7ec850;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #7ec850;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 4px #7ec850; }
+    50% { box-shadow: 0 0 14px #7ec850; }
+  }
+
+  /* FORM */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--grey-light);
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.75rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--pink-hot);
+  }
+  .form-group select option { background: var(--black); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer p { font-size: 0.6rem; color: var(--grey-light); letter-spacing: 0.15em; }
+  footer .footer-name {
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    color: var(--pink);
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Prisha S.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">Works</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#commissions">Commissions</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text">PRISHA</div>
+
+  <!-- Collage elements -->
+  <div class="collage-el advisory-badge">
+    ★ PARENTAL ADVISORY ★<br>CREATIVE CONTENT
+  </div>
+  <div class="collage-el stars-scatter">✦ ✧ ✦ ✧ ✦</div>
+  <div class="collage-el leopard-print"></div>
+  <div class="collage-el ticket-stub">
+    PRISHA SHIVALKAR<br>
+    ADMIT ONE<br>
+    ✦ CREATIVE UNIVERSE
+  </div>
+  <div class="collage-el camera-icon">📷</div>
+  <div class="collage-el lips-text">bold · soft · unstoppable</div>
+  <div class="collage-el money-tag">AMBITION IS THE LUXURY</div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Creative Designer · Artisan · Educator</div>
+    <h1 class="hero-name">
+      Prisha
+      <span>Shivalkar</span>
+    </h1>
+    <p class="hero-title">Art · Craft · Design · Commissions</p>
+    <p class="hero-desc">
+      Determined. Imaginative. Unapologetically creative. I craft bespoke art, design bold spaces, and pour intention into everything I make — from handmade commissions to studio-grade photo edits.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#portfolio" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Commission Me</a>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>CREATIVE DESIGNER</span><span class="dot">✦</span>
+    <span>HANDMADE COMMISSIONS</span><span class="dot">✦</span>
+    <span>PHOTO EDITING</span><span class="dot">✦</span>
+    <span>SET DESIGN</span><span class="dot">✦</span>
+    <span>CRAFT ARTISAN</span><span class="dot">✦</span>
+    <span>YOUTH EDUCATOR</span><span class="dot">✦</span>
+    <span>A-GRADE ILLUSTRATOR</span><span class="dot">✦</span>
+    <span>CREATIVE DESIGNER</span><span class="dot">✦</span>
+    <span>HANDMADE COMMISSIONS</span><span class="dot">✦</span>
+    <span>PHOTO EDITING</span><span class="dot">✦</span>
+    <span>SET DESIGN</span><span class="dot">✦</span>
+    <span>CRAFT ARTISAN</span><span class="dot">✦</span>
+    <span>YOUTH EDUCATOR</span><span class="dot">✦</span>
+    <span>A-GRADE ILLUSTRATOR</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <h2 class="section-heading reveal">The <em style="color:var(--pink);font-style:italic;">Main<br>Character.</em></h2>
+  <div class="about-layout">
+    <div class="about-text reveal">
+      <p>I am <strong>Prisha Shivalkar</strong> — a multidisciplinary creative with an insatiable drive to design, build, and express. Part creative assistant, part office professional, full-time artist at heart.</p>
+      <p>My work spans <strong>handmade crafts and commissioned gifts</strong>, elaborate <strong>school set designs</strong>, professional <strong>photo editing</strong>, and an ever-growing commissions practice. Every piece I create carries intention — a deliberate marriage of technique and soul.</p>
+      <p>Beyond the studio, I've brought creativity into the <strong>classroom, working with youth</strong> to unlock their imaginative potential. I believe art is not a hobby — it is a language, and I am fluent.</p>
+      <p>Currently expanding my practice into <strong>bespoke cases and craft articles on demand</strong> — where your vision meets my craftsmanship.</p>
+    </div>
+    <div class="about-sidebar reveal">
+      <div class="stat-pill">
+        <span class="stat-num">A</span>
+        <span class="stat-desc">National Drawing Exam Grade</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-num">6+</span>
+        <span class="stat-desc">Portfolio Works Completed</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-num">∞</span>
+        <span class="stat-desc">Creative Commissions — Open</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-num">2</span>
+        <span class="stat-desc">Professional Roles — Creative & Office</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 — Skills</div>
+  <h2 class="section-heading reveal">What I<br>Bring.</h2>
+  <div class="skills-grid">
+    <div class="skill-item" data-w="93">
+      <span class="skill-icon-lg">🎨</span>
+      <div class="skill-name-lg">Visual Art & Drawing</div>
+      <div class="skill-note">Nationally recognised — A grade in Intermediate Drawing Examination. Formal coursework in sketch and design.</div>
+      <div class="skill-bar-bg">
+        <div class="skill-bar-fill" style="--w:93%"></div>
+        <div class="skill-pct">93%</div>
+      </div>
+    </div>
+    <div class="skill-item" data-w="96">
+      <span class="skill-icon-lg">✂️</span>
+      <div class="skill-name-lg">Craft & Handmade Articles</div>
+      <div class="skill-note">Years of practice in producing bespoke gifts, decorative pieces, and commissionable craft works.</div>
+      <div class="skill-bar-bg">
+        <div class="skill-bar-fill" style="--w:96%"></div>
+        <div class="skill-pct">96%</div>
+      </div>
+    </div>
+    <div class="skill-item" data-w="82">
+      <span class="skill-icon-lg">🎭</span>
+      <div class="skill-name-lg">Set & Space Design</div>
+      <div class="skill-note">Conceptualised and executed multiple school set productions and office decoration schemes.</div>
+      <div class="skill-bar-bg">
+        <div class="skill-bar-fill" style="--w:82%"></div>
+        <div class="skill-pct">82%</div>
+      </div>
+    </div>
+    <div class="skill-item" data-w="88">
+      <span class="skill-icon-lg">📸</span>
+      <div class="skill-name-lg">Photo Editing</div>
+      <div class="skill-note">Professional-grade editing with a keen eye for colour, composition, and visual storytelling.</div>
+      <div class="skill-bar-bg">
+        <div class="skill-bar-fill" style="--w:88%"></div>
+        <div class="skill-pct">88%</div>
+      </div>
+    </div>
+    <div class="skill-item" data-w="85">
+      <span class="skill-icon-lg">🖊️</span>
+      <div class="skill-name-lg">Product & Sketch Design</div>
+      <div class="skill-note">Trained in design thinking and ideation — translating concepts into refined, tangible products.</div>
+      <div class="skill-bar-bg">
+        <div class="skill-bar-fill" style="--w:85%"></div>
+        <div class="skill-pct">85%</div>
+      </div>
+    </div>
+    <div class="skill-item" data-w="79">
+      <span class="skill-icon-lg">📚</span>
+      <div class="skill-name-lg">Teaching & Mentorship</div>
+      <div class="skill-note">Guided youth through creative exploration, fostering confidence and self-expression in young artists.</div>
+      <div class="skill-bar-bg">
+        <div class="skill-bar-fill" style="--w:79%"></div>
+        <div class="skill-pct">79%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-label">03 — Works</div>
+  <h2 class="section-heading reveal">Selected<br>Works.</h2>
+  <div class="port-filter">
+    <button class="filter-btn active" onclick="filterPort('all', this)">All</button>
+    <button class="filter-btn" onclick="filterPort('craft', this)">Craft</button>
+    <button class="filter-btn" onclick="filterPort('design', this)">Design</button>
+    <button class="filter-btn" onclick="filterPort('photo', this)">Photography</button>
+  </div>
+  <div class="port-grid" id="port-grid">
+    <div class="port-card" data-cat="design">
+      <div class="port-thumb" style="background: linear-gradient(135deg,#1a1a1a,#2e1a0e);">🎭</div>
+      <div class="port-overlay"><div class="port-overlay-label">School Set Designs</div><div class="port-overlay-sub">View Project</div></div>
+      <div class="port-info"><span class="port-info-name">Set Productions</span><span class="port-tag">Design</span></div>
+    </div>
+    <div class="port-card" data-cat="craft">
+      <div class="port-thumb" style="background: linear-gradient(135deg,#1a0e1a,#2e1a2e);">🎁</div>
+      <div class="port-overlay"><div class="port-overlay-label">Handmade Gifts</div><div class="port-overlay-sub">View Project</div></div>
+      <div class="port-info"><span class="port-info-name">Commissioned Gifts</span><span class="port-tag">Craft</span></div>
+    </div>
+    <div class="port-card" data-cat="design">
+      <div class="port-thumb" style="background: linear-gradient(135deg,#0e1a1a,#1a2e1a);">✏️</div>
+      <div class="port-overlay"><div class="port-overlay-label">Sketch Collection</div><div class="port-overlay-sub">View Project</div></div>
+      <div class="port-info"><span class="port-info-name">Drawing & Illustration</span><span class="port-tag">Design</span></div>
+    </div>
+    <div class="port-card" data-cat="photo">
+      <div class="port-thumb" style="background: linear-gradient(135deg,#0a0a1a,#1a1a2e);">📸</div>
+      <div class="port-overlay"><div class="port-overlay-label">Photo Edits</div><div class="port-overlay-sub">View Project</div></div>
+      <div class="port-info"><span class="port-info-name">Photo Editing</span><span class="port-tag">Photo</span></div>
+    </div>
+    <div class="port-card" data-cat="craft">
+      <div class="port-thumb" style="background: linear-gradient(135deg,#1a1a0a,#2e2e0e);">🏷️</div>
+      <div class="port-overlay"><div class="port-overlay-label">Custom Cases</div><div class="port-overlay-sub">Coming Soon</div></div>
+      <div class="port-info"><span class="port-info-name">Bespoke Cases</span><span class="port-tag">Craft</span></div>
+    </div>
+    <div class="port-card" data-cat="design">
+      <div class="port-thumb" style="background: linear-gradient(135deg,#1a0e0e,#2e1a0a);">🏢</div>
+      <div class="port-overlay"><div class="port-overlay-label">Office Décor</div><div class="port-overlay-sub">View Project</div></div>
+      <div class="port-info"><span class="port-info-name">Office Decorations</span><span class="port-tag">Design</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">04 — Recognition</div>
+  <h2 class="section-heading reveal">The<br>Résumé.</h2>
+  <div class="ach-list">
+    <div class="ach-item reveal">
+      <div class="ach-num">01</div>
+      <div>
+        <div class="ach-badge">★ National Achievement</div>
+        <div class="ach-title">A Grade — Intermediate Drawing Examination</div>
+        <div class="ach-desc">Attained the highest distinction in a nationally conducted drawing examination, affirming technical mastery and creative excellence at a competitive scale.</div>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-num">02</div>
+      <div>
+        <div class="ach-badge">★ Formal Education</div>
+        <div class="ach-title">Sketch & Design Course — Completed with Excellence</div>
+        <div class="ach-desc">Completed a rigorous sketch and product design course, gaining structured expertise in ideation, visual language, and design methodology now applied across all creative output.</div>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-num">03</div>
+      <div>
+        <div class="ach-badge">★ Production Design</div>
+        <div class="ach-title">Multiple School Set Design Projects</div>
+        <div class="ach-desc">Conceptualised and delivered multiple large-scale set designs for school productions — demonstrating leadership, spatial thinking, and the ability to bring narrative visions to life.</div>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-num">04</div>
+      <div>
+        <div class="ach-badge">★ Commissions</div>
+        <div class="ach-title">Established Handmade Commissions Practice</div>
+        <div class="ach-desc">Built and fulfilled a growing roster of bespoke commissions — handcrafted gifts, decorative articles, and personalised pieces that translate client intent into tangible art.</div>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-num">05</div>
+      <div>
+        <div class="ach-badge">★ Education</div>
+        <div class="ach-title">Youth Creativity Educator</div>
+        <div class="ach-desc">Brought structured creative guidance to young learners — nurturing artistic confidence, imaginative freedom, and the foundational skills of visual expression.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMISSIONS -->
+<div id="commissions">
+  <div class="inner">
+    <div class="section-label">05 — Open for Hire</div>
+    <h2 class="section-heading reveal">Commission<br>Me.</h2>
+    <div class="commission-grid">
+      <div class="commission-card">
+        <h3>Handmade Gifts</h3>
+        <p>Bespoke, handcrafted gifts personalised to your brief — thoughtfully made for people who deserve something truly one-of-a-kind.</p>
+        <div class="commission-price">On Request</div>
+      </div>
+      <div class="commission-card">
+        <h3>Custom Cases</h3>
+        <p>Designed and crafted custom cases for your belongings — where function meets distinct personal aesthetic.</p>
+        <div class="commission-price">On Request</div>
+      </div>
+      <div class="commission-card">
+        <h3>Craft Articles</h3>
+        <p>Decorative and functional handmade articles crafted to demand — from décor pieces to wearable accessories.</p>
+        <div class="commission-price">On Request</div>
+      </div>
+      <div class="commission-card">
+        <h3>Photo Editing</h3>
+        <p>Professional-level retouching, colour grading, and creative editing for portraits, events, and commercial imagery.</p>
+        <div class="commission-price">On Request</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">06 — Let's Connect</div>
+  <h2 class="section-heading reveal">Get in<br>Touch.</h2>
+  <div class="contact-layout">
+    <div>
+      <p class="contact-blurb">"Every great commission starts with a conversation."</p>
+      <div class="contact-detail"><span>✉️</span><span>your.email@example.com</span></div>
+      <div class="contact-detail"><span>📍</span><span>India — Local & Remote Projects</span></div>
+      <div class="contact-detail"><span>📷</span><span>@prishacreates (Instagram)</span></div>
+      <div class="contact-detail"><span>💼</span><span>Open to collaborations & commissions</span></div>
+      <div class="avail-row">
+        <div class="avail-dot"></div>
+        Available for new projects
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleForm(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Jane Doe" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="jane@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Project Type</label>
+          <select>
+            <option value="">Select a service</option>
+            <option>Handmade Gift Commission</option>
+            <option>Custom Case</option>
+            <option>Craft Article</option>
+            <option>Photo Editing</option>
+            <option>Set / Space Design</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell me about your project</label>
+          <textarea rows="4" placeholder="Describe your vision..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="cursor:none;border:none;">Send Enquiry ✦</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span class="footer-name">Prisha Shivalkar</span> — All rights reserved.</p>
+  <p style="font-size:0.55rem;letter-spacing:0.3em;color:rgba(136,136,136,0.5);">CREATIVE DESIGNER · ARTISAN · EDUCATOR</p>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+
+  function animateCursor() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // SKILL BARS on scroll
+  const skillItems = document.querySelectorAll('.skill-item');
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const bar = e.target.querySelector('.skill-bar-fill');
+        if (bar) bar.style.width = bar.style.getPropertyValue('--w') || e.target.dataset.w + '%';
+      }
+    });
+  }, { threshold: 0.3 });
+  skillItems.forEach(el => skillObs.observe(el));
+
+  // PORT FILTER
+  function filterPort(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.port-card').forEach(card => {
+      const match = cat === 'all' || card.dataset.cat === cat;
+      card.style.opacity = match ? '1' : '0.2';
+      card.style.transform = match ? '' : 'scale(0.97)';
+      card.style.pointerEvents = match ? 'auto' : 'none';
+    });
+  }
+
+  // FORM
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Sent! I\'ll be in touch ✦';
+    btn.style.background = 'var(--gold)';
+    setTimeout(() => { btn.textContent = 'Send Enquiry ✦'; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+
+  // NAV active section highlight
+  window.addEventListener('scroll', () => {
+    const sections = ['about','skills','portfolio','achievements','commissions','contact'];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const link = document.querySelector(`nav a[href="#${id}"]`);
+      if (link) link.style.color = rect.top < 100 && rect.bottom > 0 ? 'var(--pink)' : '';
+    });
+  });
+</script>
+</body>
+</html>
